@@ -2,37 +2,54 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>聚影 TV v2.7 安装包下载</title>
 <style>
   html,body{margin:0;padding:0}
-  body{background:#0b1020;color:#eef2ff;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;line-height:1.35;-webkit-text-size-adjust:100%}
-  .wrap{max-width:1240px;margin:0 auto;padding:34px 40px 30px}
-  .hd{margin:0 0 8px;font-size:54px;font-weight:800;letter-spacing:1px}
+  body{background:#0b1020;color:#eef2ff;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;line-height:1.35;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* 电视/盒子：全部用 vw，按 55 寸 1080p 观看距离调过；
+     顶部 6.8vw 留白 = 应用内置网页弹窗顶栏（浏览器打开/关闭按钮，约 5.8vw 高）的避让区，标题不会被盖住 */
+  .wrap{box-sizing:border-box;width:100%;padding:6.8vw 3.4vw 1.4vw}
+  .hd{margin:0 0 .5vw;font-size:2.85vw;font-weight:800;letter-spacing:.05vw;line-height:1.15}
   .hd b{color:#4fd1ff}
-  .sub{font-size:26px;color:#a9b7d6;margin:0 0 26px}
+  .sub{margin:0 0 1.5vw;font-size:1.3vw;color:#a9b7d6}
   .sub i{font-style:normal;color:#ffd54a}
-  a.card{display:block;text-decoration:none;color:inherit;background:#141d33;border:3px solid #24324f;border-radius:20px;padding:26px 30px;margin:0 0 22px;outline:none}
-  a.card:focus,a.card:hover{border-color:#ffd54a;background:#1a2946;box-shadow:0 0 0 6px rgba(255,213,74,.28)}
+  a.card{display:block;text-decoration:none;color:inherit;background:#141d33;border:.16vw solid #24324f;border-radius:1vw;padding:1.35vw 1.9vw;margin:0 0 1.35vw;outline:none}
+  a.card:focus,a.card:hover{border-color:#ffd54a;background:#1a2946;box-shadow:0 0 0 .38vw rgba(255,213,74,.30)}
   .row{display:table;width:100%;table-layout:fixed}
-  .info{display:table-cell;vertical-align:middle;padding-right:20px}
-  .qrtd{display:table-cell;vertical-align:middle;width:170px;text-align:center}
-  .qrtd img{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;display:block;margin:0 auto}
-  .qrtd span{display:block;font-size:18px;color:#a9b7d6;margin-top:6px}
-  .tag{display:inline-block;font-size:20px;font-weight:700;color:#0b1020;background:#ffd54a;border-radius:8px;padding:3px 12px;margin-right:10px;vertical-align:middle}
+  .info{display:table-cell;vertical-align:middle;padding-right:1.4vw}
+  .qrtd{display:table-cell;vertical-align:middle;width:9.4vw;text-align:center}
+  .qrtd img{display:block;width:8vw;height:8vw;background:#fff;border-radius:.6vw;padding:.35vw;margin:0 auto;box-sizing:border-box}
+  .qrtd span{display:block;margin-top:.35vw;font-size:.95vw;color:#a9b7d6;line-height:1.2}
+  .tag{display:inline-block;vertical-align:middle;margin-right:.7vw;padding:.18vw .75vw;border-radius:.45vw;font-size:1.05vw;font-weight:700;color:#0b1020;background:#ffd54a;line-height:1.3}
   .tag.blue{background:#4fd1ff}
-  .name{display:inline-block;font-size:38px;font-weight:800;vertical-align:middle}
-  .desc{font-size:24px;color:#c7d3ec;margin:10px 0 14px}
-  .btn{display:inline-block;font-size:28px;font-weight:800;color:#fff;background:#2f7cf6;border-radius:12px;padding:12px 30px}
+  .name{display:inline-block;vertical-align:middle;font-size:2.15vw;font-weight:800;line-height:1.25}
+  .desc{margin:.5vw 0 .85vw;font-size:1.32vw;color:#c7d3ec;line-height:1.35}
+  .btn{display:inline-block;vertical-align:middle;font-size:1.5vw;font-weight:800;color:#fff;background:#2f7cf6;border-radius:.6vw;padding:.55vw 1.9vw;line-height:1.2}
   a.card:focus .btn,a.card:hover .btn{background:#ffd54a;color:#0b1020}
-  .size{font-size:22px;color:#93a4c4;margin-left:14px;vertical-align:middle}
-  .tips{margin:26px 0 0;padding:20px 26px;background:#101728;border:2px solid #1e2c47;border-radius:16px;font-size:24px;color:#c7d3ec}
+  .size{display:inline-block;vertical-align:middle;margin-left:.9vw;font-size:1.02vw;color:#93a4c4}
+  .tips{margin:1.2vw 0 0;padding:.9vw 1.6vw;background:#101728;border:.12vw solid #1e2c47;border-radius:.8vw;font-size:1.15vw;color:#c7d3ec;line-height:1.4}
   .tips b{color:#ffd54a}
-  .tips p{margin:6px 0}
-  .ft{margin:18px 0 0;font-size:20px;color:#7f8fae;text-align:center}
-  @media (max-width:900px){
-    .wrap{padding:22px 18px}
-    .hd{font-size:36px} .sub{font-size:20px} .name{font-size:28px} .desc{font-size:20px} .btn{font-size:22px;padding:10px 20px} .size{display:block;margin:8px 0 0} .tips{font-size:20px} .qrtd{width:118px} .qrtd img{width:104px;height:104px} .qrtd span{font-size:15px}
+  .tips p{margin:.3vw 0}
+  .ft{margin:.8vw 0 0;text-align:center;font-size:.9vw;color:#7f8fae}
+  /* 手机竖屏（扫码/直接点开）改回固定字号，避免 vw 过小 */
+  @media (max-width:720px){
+    .wrap{padding:22px 16px 18px}
+    .hd{font-size:30px;margin-bottom:8px;letter-spacing:0}
+    .sub{font-size:16px;margin-bottom:16px}
+    a.card{padding:16px;border-width:2px;border-radius:14px;margin-bottom:14px}
+    .info{padding-right:10px}
+    .qrtd{width:108px}
+    .qrtd img{width:96px;height:96px;border-radius:8px;padding:4px}
+    .qrtd span{font-size:12px;margin-top:4px}
+    .tag{font-size:13px;padding:2px 8px;border-radius:6px;margin-right:8px}
+    .name{font-size:21px}
+    .desc{font-size:15px;margin:8px 0 10px}
+    .btn{font-size:17px;padding:10px 18px;border-radius:10px}
+    .size{display:block;margin:8px 0 0;font-size:13px}
+    .tips{margin-top:16px;padding:12px 14px;font-size:15px;border-radius:12px}
+    .tips p{margin:4px 0}
+    .ft{font-size:12px;margin-top:10px}
   }
 </style>
 </head>
@@ -48,7 +65,7 @@
         <div class="desc">64 位 + 32 位 · 支持 Python 订阅，兼容更多片源（绝大多数电视盒子选这个）</div>
         <span class="btn">下载增强版</span><span class="size">95.0 MB · v2.7 · 2026-12-26</span>
       </div>
-      <div class="qrtd"><img src="data:image/png;base64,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" alt="增强版下载二维码"><span>手机扫码下载</span></div>
+      <div class="qrtd"><img src="data:image/png;base64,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" alt="增强版下载二维码"><span>手机扫码下载</span></div>
     </div>
   </a>
 
@@ -59,7 +76,7 @@
         <div class="desc">64 位 + 32 位 · 老系统设备适用；增强版装不上时也选这个</div>
         <span class="btn">下载通用版</span><span class="size">72.7 MB · v2.7 · 2026-12-26</span>
       </div>
-      <div class="qrtd"><img src="data:image/png;base64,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" alt="通用版下载二维码"><span>手机扫码下载</span></div>
+      <div class="qrtd"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOCAIAAAD3027yAAAGo0lEQVR4nO3dUY7rOAwEwKfF3v/K3gP44zUEkZSzVd8Tx8lMgwNCpNfzPH+Av/nnrz8BiAqkVBWIiApERAUiogIRUYGIqEBEVCAiKhARFYj8m/zQWuvPnPcptff97J1kSz5XcuW9+6n7FHvfWN238bb37nWSz6WqQERUICIqEBEViIgKnOuAvdXNTu51Qjo7PMmrkvu5vwv0vp9V9h3WXedt73tWVSAiKhARFYiICkREBSo7YKe6Cqc6Tl88YZXcz16X7NTPnDrxtRrP7NV10lQViIgKREQFIqICEVGB3g5Yp9l5vb2fScw+leBUX3Ed6nfdRlWBiKhARFQgIioQERX43Q7Y3rzeqT5M5/awUxvGEp2v+iJVBSKiAhFRgYioQERUoLcD9sVzPqd2hZ161alu0uz2/lXWE5v9G1NVICIqEBEViIgKREQFKjtgsyd/TvVhOmf6OveJffGe7z9dpqpARFQgIioQERWIiApE1hfPbs0++TFRd5qrc7qz7nzX88G/OlUFIqICEVGBiKhARFTgXAesruM0+3S/Pafuefaz39bvWqNTmcl7qSoQERWIiApERAUiogLTe8DqttPPbpqq67/VzXIm79V5h4nOnmpCVYGIqEBEVCAiKhARFeidguzsbs1uX5+dcOw8OXb/KbW3uulXVQUiogIRUYGIqEBEVOALe8A6d6R3duTqrpOY7Qc+jZvw6+Yr31QViIgKREQFIqICEVGByg7Y7HP66vons/OVift3sq3Len2nOnKqCkREBSKiAhFRgYiowPQesLdf7czUbet629vxtbeTrbPPuRq3me1RVSAiKhARFYiICkREBXo7YHtOnc+Zna9MzH6Kur33q7GvONujU1UgIioQERWIiApERAXu64DV7X5/v2rvverOFJ3q1Zzqbt2/B+wp69rZAwaF/AMGEVGBiKhARFRgugPWuaNp7907d63X7Yev60ElnsbrzG6fU1UgIioQERWIiApERAXu24Rfd4Ko82mDdU+i/OKnWGVzmrMToG+qCkREBSKiAhFRgYiowLkzYJ2njOq2P9VtrKrbT3VqcvO2nVpP2TxsHVUFIqICEVGBiKhARFSg8gxYdOmyGcM6nTu1Ok987V2n8xtbjSfZkiu/qSoQERWIiApERAUiogLnOmCd29fvn4/rnPt7q3vVbd3IxKlvI6GqQERUICIqEBEViIgKVHbATpk9rXR/7+iL99yp89ScqgIRUYGIqEBEVCAiKtD7LMjbui7JeyX3fGrnWOcTBzo7luv6fmBynYSqAhFRgYioQERUICIq0DsFWTfll+h8PuPedZIrd372L3a3nsYtbW+qCkREBSKiAhFRgYiowPQZsD2dp3rq1M0q1p3vqtvA9hx6wmairm+mqkBEVCAiKhARFYiICkxvwq87OTbbO7ptg1Znl+wpOzU3e94soapARFQgIioQERWIiAqc64B16pwN7Oykzc6E/n/6ik/Z96yqQERUICIqEBEViIgKnJuCvG0PWPJepybvZqcy6yYTZz1lz7g89ao3VQUiogIRUYGIqEBEVKByD9iprktdP2d2DrFO3bRg5ze2tjp7s8/lVFUgIioQERWIiApERAUqpyA7dz3N7iV769yBllx5T+dZslX2++qkqkBEVCAiKhARFYiICvRuwp/dvv42u1n9/nfv/H2tnziPp6pARFQgIioQERWIiAqcm4I8NeG4Z6+bdNuTBPfeva6fU7d5frZLVvc7VVUgIioQERUQFThHVYHpKchTOk9Y1e1av23ur/MO12XnzewBg0L+AYOIqEBEVCAiKlC5Cf/+pw3Wmd2g9Rub+Z9DfddTG/WdAYNj/AMGEVGBiKhARFTgXAes88TXW+eu/lPqnpWZvNfsDvk1+sTGt1PXUVUgIioQERWIiApERAW+eQZstn9S17m67TmYe1d+LutGdn6HqgpERAUiogIRUYGIqEBlB2x2Xm9v+1PdrvXZ00qnPlfnprJVdqqw7sqqCkREBSKiAhFRgYioQG8HrNNv9LtmN2idehrjaux8npr33LtnVQUiogIRUYGIqEBEVOB3O2CzU4ezr+qcedx71Wqc90x6YqeoKhARFYiICkREBSKiAr0dsM5d67OnsPauc+oU1m3bulZZT2zv+6nryKkqEBEViIgKREQFIqICkVU3NXZKXSek7t2T6+ypm/u77ekGz2V9TlUFIqICEVGBiKhARFTgXAcMUFUgIioQERWIiApERAUiogIRUYGIqEBEVCAiKhARFfiT+A9Ve6Y60wXLtgAAAABJRU5ErkJggg==" alt="通用版下载二维码"><span>手机扫码下载</span></div>
     </div>
   </a>
 
@@ -73,10 +90,6 @@
 (function(){
   function pick(){ var a=document.getElementById('dlPy'); if(a&&a.focus){ try{a.focus();}catch(e){} } }
   if(document.readyState==='complete'){pick();} else { window.addEventListener('load',pick); }
-  document.addEventListener('keydown',function(e){
-    var k=e.keyCode||e.which;
-    if(k===38||k===40||k===37||k===39||k===13){ return; }
-  });
 })();
 </script>
 </body>
